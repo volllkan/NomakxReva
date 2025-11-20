@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - Sigorta Acenteniz</title>
+    <meta name="description"
+        content="10 yılı aşkın tecrübemizle sigorta sektöründe güvenilir çözümler sunuyoruz. Misyonumuz ve vizyonumuz hakkında daha fazla bilgi edinin.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Page Specific CSS -->
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(13, 110, 253, 0.9), rgba(13, 110, 253, 0.9)), url('assets/images/page-header-bg.jpg') no-repeat center center/cover;
+            padding: 150px 0 80px;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .breadcrumb-item.active {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .about-img {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            transition: all 0.5s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content {
+            padding-left: 30px;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .about-content h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .about-features {
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            text-align: center;
+            background: rgba(13, 110, 253, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            font-size: 24px;
+            margin-right: 20px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover .feature-icon {
+            background: var(--primary-color);
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .feature-content h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .mission-vision {
+            background: #f9f9f9;
+            padding: 100px 0;
+        }
+
+        .mission-box,
+        .vision-box {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .mission-box:hover,
+        .vision-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .mission-box i,
+        .vision-box i {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .mission-box h3,
+        .vision-box h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .mission-box h3:after,
+        .vision-box h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .team-section {
+            padding: 100px 0;
+        }
+
+        .team-member {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            transition: all 0.5s ease;
+        }
+
+        .team-member:hover .team-img img {
+            transform: scale(1.1);
+        }
+
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 110, 253, 0.9);
+            padding: 15px 0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .team-social {
+            bottom: 0;
+        }
+
+        .team-social a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 50%;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .team-social a:hover {
+            background: #fff;
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .team-info {
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .team-info h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .team-info p {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .team-info .social-links {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .team-info .social-links a {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            background: #f5f5f5;
+            color: #666;
+            border-radius: 50%;
+            margin: 0 3px;
+            transition: all 0.3s ease;
+        }
+
+        .team-info .social-links a:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        @media (max-width: 991.98px) {
+            .about-content {
+                padding-left: 0;
+                margin-top: 50px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .about-content h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .page-header {
+                padding: 120px 0 60px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .about-section,
+            .mission-vision,
+            .team-section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .about-content h2 {
+                font-size: 26px;
+            }
+
+            .feature-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-icon {
+                margin: 0 auto 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/images/nomaklogo.png" alt="Sigorta Acenteniz" class="logo"
+                        style="transform: scale(3.5); transform-origin: left center;">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="about.html">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="services.html">Hizmetlerimiz</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">İletişim</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="btn btn-primary ms-lg-3">Hemen Teklif Alın</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Hakkımızda</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Hakkımızda</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-img">
+                        <img src="assets/images/about.jpg" alt="Hakkımızda" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <h2>10 Yılı Aşkın Tecrübe ile Yanınızdayız</h2>
+                        <p>Sigorta Acenteniz olarak, 2010 yılından bu yana müşterilerimize en iyi sigorta çözümlerini
+                            sunmak için çalışıyoruz. Müşteri memnuniyetini her zaman ön planda tutarak, uzman kadromuzla
+                            birlikte ihtiyaçlarınıza özel çözümler üretiyoruz.</p>
+                        <p>Güvenilir, şeffaf ve hızlı hizmet anlayışımızla, bireysel ve kurumsal müşterilerimizin
+                            sigorta ihtiyaçlarını en uygun şartlarla karşılıyoruz. Sektördeki gelişmeleri yakından takip
+                            ederek, müşterilerimize her zaman güncel ve doğru bilgiyi sunuyoruz.</p>
+
+                        <div class="about-features">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div class="feature-content">
+                                            <h4>Güvenilir Hizmet</h4>
+                                            <p>10 yılı aşkın tecrübemizle güveninizin hakkını veriyoruz.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-hand-holding-usd"></i>
+                                        </div>
+                                        <div class="feature-content">
+                                            <h4>En Uygun Fiyat</h4>
+                                            <p>30'dan fazla sigorta şirketinden en uygun teklifi sunuyoruz.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-headset"></i>
+                                        </div>
+                                        <div class="feature-content">
+                                            <h4>7/24 Destek</h4>
+                                            <p>İhtiyaç duyduğunuz her an yanınızdayız.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="feature-content">
+                                            <h4>%100 Müşteri Memnuniyeti</h4>
+                                            <p>Binlerce mutlu müşterimiz bizi tercih ediyor.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="mission-box">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Misyonumuz</h3>
+                        <p>Müşterilerimizin ihtiyaçlarını en iyi şekilde analiz ederek, onlara en uygun sigorta
+                            çözümlerini sunmak ve güvenilir bir danışmanlık hizmeti sağlamak temel misyonumuzdur.
+                            Müşteri memnuniyetini her zaman ön planda tutarak, şeffaf ve etik değerlere bağlı kalarak
+                            hizmet vermeyi sürdürüyoruz.</p>
+                        <p>Uzman kadromuz ve geniş sigorta şirketleri ağımızla, müşterilerimize en iyi hizmeti sunmak
+                            için sürekli kendimizi geliştiriyor ve yeniliyoruz.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="vision-box">
+                        <i class="fas fa-eye"></i>
+                        <h3>Vizyonumuz</h3>
+                        <p>Sektörde öncü ve güvenilir bir sigorta acentası olarak, müşterilerimizin güvenini kazanmış,
+                            sürekli büyüyen ve gelişen bir kurum olmak vizyonumuzdur. Teknolojik gelişmeleri yakından
+                            takip ederek, müşterilerimize en modern ve hızlı hizmeti sunmayı hedefliyoruz.</p>
+                        <p>Gelecekte de müşteri odaklı yaklaşımımızla, sigorta sektöründe fark yaratan bir marka olma
+                            yolunda emin adımlarla ilerliyoruz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h2>Uzman Ekibimiz</h2>
+                <p>Deneyimli ve uzman kadromuzla yanınızdayız</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-img">
+                            <img src="assets/images/isadami.jpg" alt="Ekip Üyesi" class="img-fluid">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="https://www.instagram.com/nomaksigorta/"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Aydın Batuhan NOM</h4>
+                            <p>Sigorta Uzmanı</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-img">
+                            <img src="assets/images/isadami.jpg" alt="Ekip Üyesi" class="img-fluid">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Zeki AKBEYAZ</h4>
+                            <p>Sigorta Uzmanı</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-img">
+                            <img src="assets/images/isadami.jpg" alt="Ekip Üyesi" class="img-fluid">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Mehmet Demir</h4>
+                            <p>Sigorta Uzmanı</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <div class="team-img">
+                            <img src="assets/images/isadami.jpg" alt="Ekip Üyesi" class="img-fluid">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Zeynep Şahin</h4>
+                            <p>Müşteri Temsilcisi</p>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section text-center text-white">
+        <div class="container">
+            <h2>Hemen Sigorta Teklifi Alın</h2>
+            <p class="lead mb-4">Size özel en uygun sigorta teklifleri için hemen başvurun</p>
+            <a href="#" class="btn btn-light btn-lg">Ücretsiz Teklif Alın</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                        <div class="footer-widget">
+                            <img src="assets/images/nomaklogo.png" alt="Sigorta Acenteniz" style="transform: scale(1.0);" class="footer-logo; ">
+                            <p>10 yılı aşkın tecrübemizle sizlere en iyi sigorta hizmetini sunmaktan gurur duyuyoruz.
+                            </p>
+                            <div class="social-links mt-4">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 col-sm-4 mb-4 mb-md-0">
+                        <div class="footer-widget">
+                            <h4>Hızlı Linkler</h4>
+                            <ul class="footer-links">
+                                <li><a href="index.html">Ana Sayfa</a></li>
+                                <li><a href="about.html">Hakkımızda</a></li>
+                                <li><a href="services.html">Hizmetlerimiz</a></li>
+                                <li><a href="contact.html">İletişim</a></li>
+                                <li><a href="#">Blog</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-4 mb-4 mb-md-0">
+                        <div class="footer-widget">
+                            <h4>Hizmetlerimiz</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Kasko Sigortası</a></li>
+                                <li><a href="#">Trafik Sigortası</a></li>
+                                <li><a href="#">Sağlık Sigortası</a></li>
+                                <li><a href="#">Konut Sigortası</a></li>
+                                <li><a href="#">Seyahat Sigortası</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-4">
+                        <div class="footer-widget">
+                            <h4>İletişim</h4>
+                            <ul class="footer-contact">
+                                <li><i class="fas fa-map-marker-alt"></i> Gümüşpala, Arif Çalış Cd. no: 39/B, 06780 Elmadağ/Ankara
+                                </li>
+                                <li><i class="fas fa-phone"></i> <a href="tel:+902123456789">0312 863 1 863</a></li>
+                                <li><i class="fas fa-envelope"></i> <a
+                                        href="mailto:info@nomaksigorta.com">info@nomaksigorta.com</a></li>
+                                <li><i class="fas fa-clock"></i> Pzt - Cmt: 09:00 - 18:00</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0">&copy; 2023 <a href="">Reva Medya</a>. Tüm hakları saklıdır.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-bottom-links text-md-end">
+                            <a href="#">Gizlilik Politikası</a>
+                            <a href="#">Kullanım Şartları</a>
+                            <a href="#">Çerez Politikası</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-btn">
+        <a href="https://wa.me/905052418509" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0.0/jquery.counterup.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmetlerimiz - Sigorta Acenteniz</title>
+    <meta name="description"
+        content="Kapsamlı sigorta çözümlerimizle yanınızdayız. Kasko, trafik, sağlık, konut ve daha birçok sigorta türünde en uygun teklifler için hemen bize ulaşın.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Page Specific CSS -->
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(13, 110, 253, 0.9), rgba(13, 110, 253, 0.9)), url('assets/images/1099.jpg') no-repeat center center/cover;
+            padding: 150px 0 80px;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .breadcrumb-item.active {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .services-section {
+            padding: 100px 0;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+
+        .service-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .service-meta i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .service-meta span {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .service-content p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .service-features {
+            margin: 20px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            color: #666;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .service-features li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .service-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .service-details-btn {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid var(--primary-color);
+        }
+
+        .service-details-btn:hover {
+            background: transparent;
+            color: var(--primary-color);
+        }
+
+        .service-tabs {
+            margin-bottom: 50px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-pills .nav-link {
+            padding: 12px 25px;
+            font-weight: 500;
+            color: #666;
+            border-radius: 50px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .nav-pills .nav-link.active,
+        .nav-pills .show>.nav-link {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background: rgba(13, 110, 253, 0.1);
+            color: var(--primary-color);
+        }
+
+        .service-details {
+            padding: 100px 0;
+        }
+
+        .service-details-img {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .service-details-img img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .service-details-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .service-details-content h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .service-details-meta {
+            display: flex;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .service-details-meta .meta-item {
+            margin-right: 30px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-details-meta .meta-item i {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background: rgba(13, 110, 253, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .service-details-meta .meta-item span {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .service-details-meta .meta-item small {
+            display: block;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .service-details-content h3 {
+            font-size: 24px;
+            margin: 30px 0 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .service-details-content h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .service-feature-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .service-feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .service-feature-list li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            top: 10px;
+        }
+
+        .service-cta {
+            background: linear-gradient(rgba(13, 110, 253, 0.9), rgba(13, 110, 253, 0.9)), url('assets/images/1099.jpg') no-repeat center center/cover;
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+            margin: 50px 0;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-cta h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .service-cta p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .service-cta .btn {
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            background: #fff;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            border: 2px solid #fff;
+        }
+
+        .service-cta .btn:hover {
+            background: transparent;
+            color: #fff;
+        }
+
+        .service-sidebar {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+
+        .sidebar-widget {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-widget:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .widget-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .widget-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .service-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .service-list li {
+            margin-bottom: 10px;
+        }
+
+        .service-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .service-list a {
+            display: block;
+            padding: 12px 15px;
+            background: #fff;
+            color: #333;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border-left: 3px solid #eee;
+        }
+
+        .service-list a:hover,
+        .service-list a.active {
+            background: var(--primary-color);
+            color: #fff;
+            padding-left: 20px;
+            border-left-color: var(--primary-color);
+        }
+
+        .service-list i {
+            margin-right: 8px;
+        }
+
+        .download-brochure {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .download-brochure:hover {
+            background: #0b5ed7;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .contact-widget {
+            text-align: center;
+        }
+
+        .contact-widget .icon {
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            background: rgba(13, 110, 253, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            font-size: 30px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-widget h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .contact-widget p {
+            margin-bottom: 20px;
+        }
+
+        .contact-widget .phone-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .service-faq {
+            padding: 100px 0;
+            background: #f9f9f9;
+        }
+
+        .accordion-item {
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            padding: 15px 20px;
+            box-shadow: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+
+        .accordion-body {
+            padding: 20px;
+            background: #fff;
+        }
+
+
+        /* Mevcut logo ayarların muhtemelen duruyordur, bu ek sınıf onu ezecektir */
+        .logo-large {
+            width: 250px;
+            /* İstediğin genişlik değeri */
+            height: auto;
+            /* Orantıyı bozmamak için otomatik yükseklik */
+            max-height: 400px;
+            /* Navbar'ı taşmaması için maksimum yükseklik sınırı (Opsiyonel) */
+        }
+
+        @media (max-width: 991.98px) {
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .service-details-content h2 {
+                font-size: 30px;
+            }
+
+            .service-cta h3 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .page-header {
+                padding: 120px 0 60px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .services-section,
+            .service-details {
+                padding: 70px 0;
+            }
+
+            .service-details-meta .meta-item {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .service-cta {
+                padding: 60px 20px;
+            }
+
+            .service-cta h3 {
+                font-size: 24px;
+            }
+
+            .service-cta p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .service-details-content h2 {
+                font-size: 26px;
+            }
+
+            .service-card {
+                margin-bottom: 30px;
+            }
+
+            .service-cta h3 {
+                font-size: 22px;
+            }
+
+            .nav-pills .nav-link {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+               <a class="navbar-brand" href="index.html">
+                    <img src="assets/images/nomaklogo.png" alt="Sigorta Acenteniz" class="logo"
+                        style="transform: scale(3.5); transform-origin: left center;">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="services.html">Hizmetlerimiz</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">İletişim</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="btn btn-primary ms-lg-3">Hemen Teklif Alın</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Hizmetlerimiz</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Hizmetlerimiz</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h2>Sigorta Hizmetlerimiz</h2>
+                <p>İhtiyacınıza uygun en iyi sigorta çözümlerini sunuyoruz</p>
+            </div>
+
+            <!-- Service Tabs -->
+            <ul class="nav nav-pills justify-content-center service-tabs" id="serviceTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="all-tab" data-bs-toggle="pill" data-bs-target="#all"
+                        type="button" role="tab" aria-controls="all" aria-selected="true">
+                        <i class="fas fa-th-large me-2"></i> Tümü
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="vehicle-tab" data-bs-toggle="pill" data-bs-target="#vehicle"
+                        type="button" role="tab" aria-controls="vehicle" aria-selected="false">
+                        <i class="fas fa-car me-2"></i> Araç Sigortaları
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="health-tab" data-bs-toggle="pill" data-bs-target="#health"
+                        type="button" role="tab" aria-controls="health" aria-selected="false">
+                        <i class="fas fa-heartbeat me-2"></i> Sağlık Sigortaları
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="property-tab" data-bs-toggle="pill" data-bs-target="#property"
+                        type="button" role="tab" aria-controls="property" aria-selected="false">
+                        <i class="fas fa-home me-2"></i> Konut Sigortaları
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="business-tab" data-bs-toggle="pill" data-bs-target="#business"
+                        type="button" role="tab" aria-controls="business" aria-selected="false">
+                        <i class="fas fa-briefcase me-2"></i> İş Yeri Sigortaları
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Service Tabs Content -->
+            <div class="tab-content" id="serviceTabsContent">
+                <!-- All Services -->
+                <div class="tab-pane fade show active" id="all" role="tabpanel" aria-labelledby="all-tab">
+                    <div class="row">
+                        <!-- Service 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/kasko.jpg" alt="Kasko Sigortası">
+                                    <span class="service-category">Araç</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Kasko Sigortası</h3>
+                                    <p>Aracınızı olası kaza, hırsızlık, yangın ve doğal afetlere karşı güvence altına
+                                        alın.</p>
+                                    <ul class="service-features">
+                                        <li>Kaza teminatı</li>
+                                        <li>Hırsızlık teminatı</li>
+                                        <li>Yangın teminatı</li>
+                                        <li>Doğal afet teminatı</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">1.500 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/trafic.jpg" alt="Trafik Sigortası">
+                                    <span class="service-category">Araç</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Trafik Sigortası</h3>
+                                    <p>Zorunlu trafik sigortası ile hem kendinizi hem de üçüncü şahıslara karşı güvence
+                                        altına alın.</p>
+                                    <ul class="service-features">
+                                        <li>Zorunlu yasal teminat</li>
+                                        <li>Hızlı hasar tespit</li>
+                                        <li>7/24 acil yardım</li>
+                                        <li>Uygun fiyat garantisi</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">1.200 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/healt.jpg" alt="Sağlık Sigortası">
+                                    <span class="service-category">Sağlık</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Özel Sağlık Sigortası</h3>
+                                    <p>Özel hastanelerde ek ücret ödemeden, geniş kapsamlı sağlık hizmetlerinden
+                                        yararlanın.</p>
+                                    <ul class="service-features">
+                                        <li>Özel hastane avantajı</li>
+                                        <li>Geniş doktor ağı</n <li>Yatarak tedavi teminatı</li>
+                                        <li>Ameliyat teminatı</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">5.000 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/dask.jpg" alt="DASK Sigortası">
+                                    <span class="service-category">Konut</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>DASK Sigortası</h3>
+                                    <p>Zorunlu deprem sigortası ile konutunuzu deprem riskine karşı güvence altına alın.
+                                    </p>
+                                    <ul class="service-features">
+                                        <li>Zorunlu yasal teminat</li>
+                                        <li>Hızlı tazimat süreci</li>
+                                        <li>Uygun fiyat garantisi</li>
+                                        <li>Geniş kapsamlı teminat</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">250 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 5 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/konut.jpg" alt="Konut Sigortası">
+                                    <span class="service-category">Konut</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Konut Sigortası</h3>
+                                    <p>Evinizi ve değerli eşyalarınızı yangın, hırsızlık, su baskını gibi risklere karşı
+                                        koruyun.</p>
+                                    <ul class="service-features">
+                                        <li>Yangın teminatı</li>
+                                        <li>Hırsızlık teminatı</li>
+                                        <li>Su baskını teminatı</li>
+                                        <li>Cam kırılması teminatı</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">750 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 6 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/isyeri.jpg" alt="İş Yeri Sigortası">
+                                    <span class="service-category">İş Yeri</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>İş Yeri Sigortası</h3>
+                                    <p>İşletmenizi ve çalışanlarınızı olası risklere karşı güvence altına alın.</p>
+                                    <ul class="service-features">
+                                        <li>Yangın teminatı</li>
+                                        <li>Hırsızlık teminatı</li>
+                                        <li>İş kazası teminatı</li>
+                                        <li>Mesleki sorumluluk</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">2.500 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Services -->
+                <div class="tab-pane fade" id="vehicle" role="tabpanel" aria-labelledby="vehicle-tab">
+                    <div class="row">
+                        <!-- Service 1 -->
+                        <div class="col-lg-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/services/kasko.jpg" alt="Kasko Sigortası">
+                                    <span class="service-category">Araç</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Kasko Sigortası</h3>
+                                    <p>Aracınızı olası kaza, hırsızlık, yangın ve doğal afetlere karşı güvence altına
+                                        alın.</p>
+                                    <ul class="service-features">
+                                        <li>Kaza teminatı</li>
+                                        <li>Hırsızlık teminatı</li>
+                                        <li>Yangın teminatı</li>
+                                        <li>Doğal afet teminatı</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">1.500 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="col-lg-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/services/trafik.jpg" alt="Trafik Sigortası">
+                                    <span class="service-category">Araç</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Trafik Sigortası</h3>
+                                    <p>Zorunlu trafik sigortası ile hem kendinizi hem de üçüncü şahıslara karşı güvence
+                                        altına alın.</p>
+                                    <ul class="service-features">
+                                        <li>Zorunlu yasal teminat</li>
+                                        <li>Hızlı hasar tespit</li>
+                                        <li>7/24 acil yardım</li>
+                                        <li>Uygun fiyat garantisi</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">1.200 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Services -->
+                <div class="tab-pane fade" id="health" role="tabpanel" aria-labelledby="health-tab">
+                    <div class="row">
+                        <!-- Service 3 -->
+                        <div class="col-lg-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/services/saglik.jpg" alt="Sağlık Sigortası">
+                                    <span class="service-category">Sağlık</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Özel Sağlık Sigortası</h3>
+                                    <p>Özel hastanelerde ek ücret ödemeden, geniş kapsamlı sağlık hizmetlerinden
+                                        yararlanın.</p>
+                                    <ul class="service-features">
+                                        <li>Özel hastane avantajı</li>
+                                        <li>Geniş doktor ağı</li>
+                                        <li>Yatarak tedavi teminatı</li>
+                                        <li>Ameliyat teminatı</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">5.000 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Services -->
+                <div class="tab-pane fade" id="property" role="tabpanel" aria-labelledby="property-tab">
+                    <div class="row">
+                        <!-- Service 4 -->
+                        <div class="col-lg-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/services/dask.jpg" alt="DASK Sigortası">
+                                    <span class="service-category">Konut</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>DASK Sigortası</h3>
+                                    <p>Zorunlu deprem sigortası ile konutunuzu deprem riskine karşı güvence altına alın.
+                                    </p>
+                                    <ul class="service-features">
+                                        <li>Zorunlu yasal teminat</li>
+                                        <li>Hızlı tazimat süreci</li>
+                                        <li>Uygun fiyat garantisi</li>
+                                        <li>Geniş kapsamlı teminat</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">250 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 5 -->
+                        <div class="col-lg-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/services/konut.jpg" alt="Konut Sigortası">
+                                    <span class="service-category">Konut</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>Konut Sigortası</h3>
+                                    <p>Evinizi ve değerli eşyalarınızı yangın, hırsızlık, su baskını gibi risklere karşı
+                                        koruyun.</p>
+                                    <ul class="service-features">
+                                        <li>Yangın teminatı</li>
+                                        <li>Hırsızlık teminatı</li>
+                                        <li>Su baskını teminatı</li>
+                                        <li>Cam kırılması teminatı</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">750 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Services -->
+                <div class="tab-pane fade" id="business" role="tabpanel" aria-labelledby="business-tab">
+                    <div class="row">
+                        <!-- Service 6 -->
+                        <div class="col-lg-6">
+                            <div class="service-card">
+                                <div class="service-img">
+                                    <img src="assets/images/services/isyeri.jpg" alt="İş Yeri Sigortası">
+                                    <span class="service-category">İş Yeri</span>
+                                </div>
+                                <div class="service-content">
+                                    <h3>İş Yeri Sigortası</h3>
+                                    <p>İşletmenizi ve çalışanlarınızı olası risklere karşı güvence altına alın.</p>
+                                    <ul class="service-features">
+                                        <li>Yangın teminatı</li>
+                                        <li>Hırsızlık teminatı</li>
+                                        <li>İş kazası teminatı</li>
+                                        <li>Mesleki sorumluluk</li>
+                                    </ul>
+                                    <div class="service-footer">
+                                        <div class="service-price">2.500 TL'den <span>başlayan fiyatlarla</span></div>
+                                        <a href="service-details.html" class="service-details-btn">Detaylar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="service-cta mt-5">
+                <h3>Size Özel Sigorta Çözümleri</h3>
+                <p>Uzman ekibimizle ihtiyaçlarınıza en uygun sigorta çözümlerini sunmak için buradayız.</p>
+                <a href="#" class="btn btn-primary">Hemen Teklif Alın</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="service-faq">
+        <div class="container">
+            <div class="section-title text-center mb-5">
+                <h2>Sıkça Sorulan Sorular</h2>
+                <p>Merak ettiğiniz soruların yanıtları burada</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ Item 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Kasko sigortası zorunlu mudur?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Hayır, kasko sigortası zorunlu değildir. Ancak aracınızın değerini korumak ve olası
+                                    hasar durumlarında güvence altında olmak için önerilir. Kasko sigortası, aracınızın
+                                    karıştığı kazalarda veya hırsızlık, yangın gibi durumlarda maddi kayıplarınızı
+                                    karşılar.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Trafik sigortası yaptırmazsam ne olur?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Trafik sigortası (mali sorumluluk sigortası) yasal zorunluluktur. Trafik sigortası
+                                    yaptırmadan araç kullanmanız durumunda trafik cezası kesilir, aracınıza trafikten
+                                    men cezası uygulanabilir ve trafik sigortasız araç kullanmanın yasal yaptırımlarıyla
+                                    karşılaşabilirsiniz. Ayrıca, herhangi bir kaza durumunda üçüncü şahıslara
+                                    vereceğiniz zararları kendi imkanlarınızla karşılamak zorunda kalırsınız.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    DASK sigortası nedir, zorunlu mudur?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    DASK (Doğal Afet Sigortaları Kurumu) sigortası, konutların deprem ve depremin yol
+                                    açtığı yangın, infilak, yer kayması ve tsunami gibi doğal afetlere karşı güvence
+                                    altına alınmasını sağlayan zorunlu bir sigortadır. Konut kredisi kullanılarak alınan
+                                    konutlar için DASK sigortası yaptırmak zorunludur. DASK sigortası yaptırmadan
+                                    elektrik, su ve doğalgaz abonelikleriniz yapılamaz.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Sağlık sigortası yaptırmak için yaş sınırı var mıdır?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Özel sağlık sigortalarında genellikle 18-65 yaş arası bireyler sigorta kapsamına
+                                    alınabilmektedir. Ancak bu yaş aralığı sigorta şirketlerine göre değişiklik
+                                    gösterebilir. 65 yaş üstü bireyler için de özel sağlık sigortası yaptırmak
+                                    mümkündür, ancak primler daha yüksek olabilir ve bazı sağlık kontrolleri
+                                    istenebilir. Çocuklar için de aile bireyleriyle birlikte veya ayrı olarak özel
+                                    sağlık sigortası yaptırılabilir.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 5 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Sigorta poliçemi iptal ettirebilir miyim?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Evet, sigorta poliçenizi iptal ettirebilirsiniz. Sigorta şirketleri genellikle 14
+                                    günlük cayma hakkı tanır. Bu süre içinde herhangi bir gerekçe göstermeden poliçenizi
+                                    iptal ettirebilir ve ödemiş olduğunuz primin tamamını geri alabilirsiniz. 14 günlük
+                                    süre geçtikten sonra da poliçenizi iptal ettirebilirsiniz, ancak bu durumda
+                                    kullanılmayan süreye ait primlerin belirli bir kesinti yapıldıktan sonra kalan kısmı
+                                    iade edilir. İptal işlemi için sigorta şirketinize başvurmanız ve gerekli belgeleri
+                                    tamamlamanız gerekmektedir.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top section-padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                        <div class="footer-widget">
+                            <img src="assets/images/nomaklogo.png" alt="Sigorta Acenteniz" style="transform: scale(1.0);" class="footer-logo; ">
+                            <p>10 yılı aşkın tecrübemizle sizlere en iyi sigorta hizmetini sunmaktan gurur duyuyoruz.
+                            </p>
+                            <div class="social-links mt-4">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 col-sm-4 mb-4 mb-md-0">
+                        <div class="footer-widget">
+                            <h4>Hızlı Linkler</h4>
+                            <ul class="footer-links">
+                                <li><a href="index.html">Ana Sayfa</a></li>
+                                <li><a href="about.html">Hakkımızda</a></li>
+                                <li><a href="services.html">Hizmetlerimiz</a></li>
+                                <li><a href="contact.html">İletişim</a></li>
+                                <li><a href="#">Blog</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-4 mb-4 mb-md-0">
+                        <div class="footer-widget">
+                            <h4>Hizmetlerimiz</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">Kasko Sigortası</a></li>
+                                <li><a href="#">Trafik Sigortası</a></li>
+                                <li><a href="#">Sağlık Sigortası</a></li>
+                                <li><a href="#">Konut Sigortası</a></li>
+                                <li><a href="#">Seyahat Sigortası</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-4">
+                        <div class="footer-widget">
+                            <h4>İletişim</h4>
+                            <ul class="footer-contact">
+                                <li><i class="fas fa-map-marker-alt"></i> Gümüşpala, Arif Çalış Cd. no: 39/B, 06780 Elmadağ/Ankara
+                                </li>
+                                <li><i class="fas fa-phone"></i> <a href="tel:+902123456789">0312 863 1 863</a></li>
+                                <li><i class="fas fa-envelope"></i> <a
+                                        href="mailto:info@nomaksigorta.com">info@nomaksigorta.com</a></li>
+                                <li><i class="fas fa-clock"></i> Pzt - Cmt: 09:00 - 18:00</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0">&copy; 2023 <a href="">Reva Medya</a>. Tüm hakları saklıdır.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-bottom-links text-md-end">
+                            <a href="#">Gizlilik Politikası</a>
+                            <a href="#">Kullanım Şartları</a>
+                            <a href="#">Çerez Politikası</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-btn">
+        <a href="https://wa.me/905052418509" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0.0/jquery.counterup.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
